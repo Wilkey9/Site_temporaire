@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<title>Caisse — Les Vinvins de l'Espace</title>
+<title>Caisse — Le Vindée Globe</title>
 <style>
   :root{
     --bg:#101014;
@@ -131,22 +131,25 @@
 <script>
 const FOOD = [
   {id:'acc', label:'Accompagnement', sub:'+ 1/2 baguette', price:3.5, color:'var(--food)'},
-  {id:'des', label:'Dessert', sub:'fondant / cannelés', price:2, color:'var(--dessert)'}
+  {id:'des', label:'Dessert', sub:'pastel de nata / muffin', price:2, color:'var(--dessert)'}
 ];
 // Triés par prix croissant (le moins cher en haut, le plus cher en bas)
-const WINES_BLANC = [
-  {n:'Domaine Bassac "Pompette" – Sauvignon', c:'var(--blanc)', v:2, b:6},
-  {n:'Château Roquefort "Les Roches Blanches" – Sauvignon Blanc', c:'var(--blanc)', v:2.5, b:8},
-  {n:'Château Roquefort "Grand Blanc" – Sauvignon Blanc', c:'var(--blanc)', v:3, b:10},
-  {n:'Quincy – Domaine Raux – Sauvignon Blanc', c:'var(--blanc)', v:3.5, b:12}
-];
+// Colonne de gauche = rouges, colonne de droite = blancs
 const WINES_ROUGE = [
-  {n:'Domaine Bassac "Pompette" – Languedoc', c:'var(--rouge)', v:2, b:6},
-  {n:'Château Roquefort "Les Roches Blanches" – Bordeaux Merlot', c:'var(--rouge)', v:2.5, b:7},
-  {n:'Le Petit Grain – Languedoc', c:'var(--rouge)', v:3, b:9},
-  {n:'Illumination – Château Meillant – Vallée de la Loire', c:'var(--rouge)', v:3.5, b:11}
+  {n:'Boulaouane – Maroc', c:'var(--rouge)', v:1.5, b:6},
+  {n:'Intrigo – Italie', c:'var(--rouge)', v:2, b:9.5},
+  {n:'Meerkat – Afrique du Sud', c:'var(--rouge)', v:2.5, b:10},
+  {n:'Casa Patronales – Chili', c:'var(--rouge)', v:3, b:12.5},
+  {n:'Premium Pinotage – Afrique du Sud', c:'var(--rouge)', v:3.5, b:17}
 ];
-const PREMIUM = {n:'Mas des Restanques – Vacqueyras – Vallée du Rhône', c:'var(--premium)', v:4, b:15};
+const WINES_BLANC = [
+  {n:'Boulaouane – Maroc', c:'var(--blanc)', v:1.5, b:5.5},
+  {n:'Freixenet – Espagne', c:'var(--blanc)', v:2, b:7},
+  {n:'Sauvignon Blanc – Nouvelle-Zélande', c:'var(--blanc)', v:2.5, b:8.5},
+  {n:'Casa Patronales – Chili', c:'var(--blanc)', v:3, b:9},
+  {n:'Tokaji – Hongrie', c:'var(--blanc)', v:3, b:11},
+  {n:'Meridiano – Italie', c:'var(--blanc)', v:3.5, b:15}
+];
 
 const eur = n => n.toFixed(2).replace('.', ',') + ' €';
 let order = [];
@@ -180,14 +183,12 @@ function wineTile(w, extraClass){
   return d;
 }
 
-// Une ligne par rang de prix : blanc à gauche, rouge à droite
-const rows = Math.max(WINES_BLANC.length, WINES_ROUGE.length);
+// Une ligne par rang de prix : rouge à gauche, blanc à droite
+const rows = Math.max(WINES_ROUGE.length, WINES_BLANC.length);
 for (let i = 0; i < rows; i++) {
-  if (WINES_BLANC[i]) grid.appendChild(wineTile(WINES_BLANC[i]));
-  if (WINES_ROUGE[i]) grid.appendChild(wineTile(WINES_ROUGE[i]));
+  if (WINES_ROUGE[i]) grid.appendChild(wineTile(WINES_ROUGE[i])); else grid.appendChild(document.createElement('div'));
+  if (WINES_BLANC[i]) grid.appendChild(wineTile(WINES_BLANC[i])); else grid.appendChild(document.createElement('div'));
 }
-// Cuvée premium, en bas, sur toute la largeur
-grid.appendChild(wineTile(PREMIUM, 'premium'));
 
 function add(name, price, color){
   order.push({name, price, color});
