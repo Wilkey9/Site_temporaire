@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<title>Caisse — Le Vindée Globe</title>
+<title>Caisse — Wineter is Coming</title>
 <style>
   :root{
     --bg:#101014;
@@ -131,25 +131,24 @@
 <script>
 const FOOD = [
   {id:'acc', label:'Accompagnement', sub:'+ 1/2 baguette', price:3.5, color:'var(--food)'},
-  {id:'des', label:'Dessert', sub:'pastel de nata / muffin', price:2, color:'var(--dessert)'}
+  {id:'fg', label:'Foie gras', sub:'supplément', price:4.5, color:'var(--premium)'},
+  {id:'des', label:'Dessert', sub:'fondant / cannelés', price:2, color:'var(--dessert)'}
 ];
 // Triés par prix croissant (le moins cher en haut, le plus cher en bas)
 // Colonne de gauche = rouges, colonne de droite = blancs
 const WINES_ROUGE = [
-  {n:'Boulaouane – Maroc', c:'var(--rouge)', v:1.5, b:6},
-  {n:'Intrigo – Italie', c:'var(--rouge)', v:2, b:9.5},
-  {n:'Meerkat – Afrique du Sud', c:'var(--rouge)', v:2.5, b:10},
-  {n:'Casa Patronales – Chili', c:'var(--rouge)', v:3, b:12.5},
-  {n:'Premium Pinotage – Afrique du Sud', c:'var(--rouge)', v:3.5, b:17}
+  {n:'Saincrit – Merlot', c:'var(--rouge)', v:2.5, b:6.5},
+  {n:'Lavialle', c:'var(--rouge)', v:3, b:9.5},
+  {n:'Bourgogne – Pinot Noir', c:'var(--rouge)', v:4, b:12},
+  {n:'Saint-Émilion – Merlot', c:'var(--rouge)', v:4.5, b:14}
 ];
 const WINES_BLANC = [
-  {n:'Boulaouane – Maroc', c:'var(--blanc)', v:1.5, b:5.5},
-  {n:'Freixenet – Espagne', c:'var(--blanc)', v:2, b:7},
-  {n:'Sauvignon Blanc – Nouvelle-Zélande', c:'var(--blanc)', v:2.5, b:8.5},
-  {n:'Casa Patronales – Chili', c:'var(--blanc)', v:3, b:9},
-  {n:'Tokaji – Hongrie', c:'var(--blanc)', v:3, b:11},
-  {n:'Meridiano – Italie', c:'var(--blanc)', v:3.5, b:15}
+  {n:'Sancrit', c:'var(--blanc)', v:2.5, b:6.5},
+  {n:'Lavialle', c:'var(--blanc)', v:2.5, b:7.5},
+  {n:'Saint-Bris', c:'var(--blanc)', v:4, b:12},
+  {n:'Vermentino – Bassac', c:'var(--blanc)', v:4.5, b:13.5}
 ];
+const PREMIUM = {n:'Saint-Émilion Grand Cru — Le 1er Grand Cru de l’œno', c:'var(--premium)', v:7.5, b:25};
 
 const eur = n => n.toFixed(2).replace('.', ',') + ' €';
 let order = [];
@@ -189,6 +188,8 @@ for (let i = 0; i < rows; i++) {
   if (WINES_ROUGE[i]) grid.appendChild(wineTile(WINES_ROUGE[i])); else grid.appendChild(document.createElement('div'));
   if (WINES_BLANC[i]) grid.appendChild(wineTile(WINES_BLANC[i])); else grid.appendChild(document.createElement('div'));
 }
+// Grand cru premium, en bas, sur toute la largeur
+grid.appendChild(wineTile(PREMIUM, 'premium'));
 
 function add(name, price, color){
   order.push({name, price, color});
