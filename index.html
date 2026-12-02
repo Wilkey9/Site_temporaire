@@ -26,7 +26,7 @@
   :root:not([data-theme="light"]){color-scheme:dark;}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#101014;}}
   :root[data-theme="dark"]{--bg:#101014;}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
   html,body{height:100%;margin:0;overflow:hidden;}
   body{
     background:var(--bg);color:var(--txt);
@@ -79,8 +79,8 @@
     border-top:4px solid var(--c);
   }
   .wine .n{
-    font-size:clamp(8px,2.3vw,10.5px);font-weight:800;text-align:center;
-    padding:3px 3px 1px;line-height:1.1;color:var(--c);
+    font-size:clamp(11px,3.4vw,15px);font-weight:800;text-align:center;
+    padding:4px 3px 1px;line-height:1.12;color:var(--c);
     text-transform:none;letter-spacing:0;word-break:break-word;
   }
   .wine.premium{grid-column:1 / span 2;}
@@ -224,6 +224,14 @@ function render(animate){
 document.getElementById('casse').onclick = () => add('Verre cassé', 1, 'var(--casse)');
 document.getElementById('annuler').onclick = () => { order.pop(); render(); };
 document.getElementById('reset').onclick = () => { order = []; render(); };
+
+// Bloque le double-tap-zoom de Safari iOS (touch-action seul ne suffit pas toujours)
+let lastTouchEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  if (now - lastTouchEnd <= 350) { e.preventDefault(); }
+  lastTouchEnd = now;
+}, { passive: false });
 
 render();
 </script>
